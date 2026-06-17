@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>怡祺拉了吗</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #777b82;
+      --soft: #eef9f6;
+      --card: rgba(255, 255, 255, .84);
+      --line: rgba(139, 164, 160, .18);
+      --mint: #8ce0c8;
+      --mint-deep: #58bba0;
+      --blue: #bfe0ff;
+      --pink: #ffd7df;
+      --peach: #ffd7ae;
+      --lav: #ded5ff;
+      --green: #cdeed7;
+      --brown: #8a5830;
+      --shadow: 0 18px 45px rgba(78, 111, 105, .16);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 5%, rgba(255,255,255,.92), transparent 15rem),
+        radial-gradient(circle at 88% 14%, rgba(215, 231, 255, .85), transparent 18rem),
+        linear-gradient(180deg, var(--bg-a, #eef9f6) 0%, var(--bg-b, #eff9f7) 58%, var(--bg-c, #e9f6f2) 100%);
+      transition: background .35s ease;
+    }
+
+    body.theme-peach { --bg-a: #fff4ed; --bg-b: #fff8ef; --bg-c: #eef8f4; }
+    body.theme-mint { --bg-a: #eef9f6; --bg-b: #f1fbf7; --bg-c: #e4f5ef; }
+    body.theme-lav { --bg-a: #f4f2ff; --bg-b: #f7fbff; --bg-c: #edf7f2; }
+    body.theme-blue { --bg-a: #eef7ff; --bg-b: #f4fbff; --bg-c: #edf7f4; }
+    body.theme-pink { --bg-a: #fff2f5; --bg-b: #fff9f4; --bg-c: #eef8f4; }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .phone {
+      position: relative;
+      width: min(430px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 18px 104px;
+      overflow: hidden;
+    }
+
+    .screen {
+      min-height: calc(100vh - 122px);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 48px;
+      margin-bottom: 8px;
+    }
+
+    .app-name {
+      font-size: 15px;
+      color: #5d716e;
+      font-weight: 800;
+    }
+
+    .avatar-button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 8px 24px rgba(66, 91, 88, .11);
+    }
+
+    .avatar-face {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe3b8, #ffd5d9);
+      position: relative;
+    }
+
+    .avatar-face::before,
+    .avatar-face::after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #46352c;
+    }
+
+    .avatar-face::before { left: 8px; }
+    .avatar-face::after { right: 8px; }
+
+    .hero-title {
+      margin: 18px 0 0;
+      font-size: 42px;
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 950;
+    }
+
+    .hero-subtitle {
+      margin: 28px 0 0;
+      text-align: center;
+      color: #9a6d41;
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 950;
+    }
+
+    .hero-date {
+      margin: 8px 0 22px;
+      text-align: center;
+      color: #4f565a;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .record-orb {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 28%, #a8efd9, #7bd8bf);
+      border: 16px solid rgba(255,255,255,.32);
+      box-shadow:
+        0 0 0 18px rgba(133, 224, 200, .13),
+        0 28px 60px rgba(67, 151, 131, .22),
+        inset 0 -15px 28px rgba(37, 121, 104, .1);
+    }
+
+    .orb-inner {
+      text-align: center;
+      color: rgba(42, 63, 59, .74);
+      font-weight: 900;
+    }
+
+    .poo {
+      position: relative;
+      display: block;
+      width: 88px;
+      height: 62px;
+      margin: 0 auto 8px;
+      border-radius: 48% 52% 44% 46%;
+      background: linear-gradient(145deg, #a66f42, #764822);
+      box-shadow: inset -13px -10px 0 rgba(58, 33, 16, .14), 0 8px 16px rgba(91, 58, 32, .12);
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    .poo::before,
+    .poo::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #b1784a, #86532c);
+      box-shadow: inset -8px -6px 0 rgba(58, 33, 16, .11);
+    }
+
+    .poo::before {
+      left: 17px;
+      top: -27px;
+      width: 57px;
+      height: 43px;
+    }
+
+    .poo::after {
+      top: -49px;
+      left: 34px;
+      width: 32px;
+      height: 32px;
+    }
+
+    .poo .eye,
+    .poo .eye::after {
+      position: absolute;
+      content: "";
+      top: 18px;
+      width: 15px;
+      height: 19px;
+      border-radius: 50%;
+      background: white;
+      z-index: 2;
+    }
+
+    .poo .eye { left: 22px; }
+    .poo .eye::after { top: 0; left: 30px; }
+
+    .poo .eye::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      width: 5px;
+      height: 6px;
+      border-radius: 50%;
+      background: #432b1b;
+      box-shadow: 30px 0 0 #432b1b;
+      z-index: 3;
+    }
+
+    .poo .smile {
+      position: absolute;
+      left: 32px;
+      top: 42px;
+      width: 27px;
+      height: 13px;
+      border-bottom: 5px solid #fff;
+      border-radius: 0 0 24px 24px;
+      z-index: 2;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-6px) rotate(-2deg); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(.96); opacity: .82; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+
+    .metric-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 9px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f4f4ee;
+      font-size: 30px;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 9px;
+    }
+
+    .metric span {
+      display: block;
+      color: #62676d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section {
+      display: none;
+      animation: pop .22s ease both;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .tabbar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(394px, calc(100% - 34px));
+      height: 76px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 7px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 18px 45px rgba(72, 97, 93, .18);
+      backdrop-filter: blur(18px);
+      z-index: 10;
+    }
+
+    .tab {
+      border-radius: 25px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 3px;
+      color: #0f1717;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .tab i {
+      font-style: normal;
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .tab.active {
+      color: #62bfa7;
+      background: rgba(140, 224, 200, .21);
+      box-shadow: inset 0 0 0 1px rgba(140, 224, 200, .22);
+    }
+
+    .cover {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,255,255,.85), transparent 15rem),
+        radial-gradient(circle at 80% 18%, rgba(196, 225, 255, .75), transparent 16rem),
+        linear-gradient(180deg, #edf8f5, #eef8f4);
+      z-index: 20;
+      transition: opacity .34s ease, transform .34s ease;
+    }
+
+    .cover.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .cover-card {
+      width: min(360px, 100%);
+    }
+
+    .cover h1 {
+      margin: 24px 0 12px;
+      font-size: 46px;
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .cover-date {
+      color: #9a6d41;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .cover-hint {
+      margin-top: 28px;
+      color: #71817e;
+      font-weight: 800;
+    }
+
+    .cute-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .blob {
+      width: 48px;
+      height: 39px;
+      border-radius: 48% 52% 45% 45%;
+      position: relative;
+      background: var(--peach);
+      box-shadow: inset -6px -5px 0 rgba(86, 72, 54, .08);
+      animation: floaty 3.4s ease-in-out infinite;
+    }
+
+    .blob::before,
+    .blob::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #44322b;
+    }
+
+    .blob::before { left: 15px; }
+    .blob::after { right: 15px; }
+
+    .blob.green { background: #9ee3ad; animation-delay: -.6s; }
+    .blob.blue { background: #7bc9ff; animation-delay: -1.1s; }
+    .blob.pink { background: #ff9fc0; animation-delay: -1.6s; }
+    .blob.lav { background: #a98cff; animation-delay: -2s; }
+
+    .page-title {
+      margin: 18px 0 16px;
+      font-size: 34px;
+      letter-spacing: 0;
+      line-height: 1.08;
+    }
+
+    .soft-note {
+      margin: -4px 0 18px;
+      color: #8b6b4c;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .choice {
+      min-height: 106px;
+      padding: 14px 10px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      border: 2px solid transparent;
+      box-shadow: 0 12px 26px rgba(85, 113, 108, .1);
+      text-align: center;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice span {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: #7a7e88;
+    }
+
+    .shape {
+      height: 52px;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      margin-bottom: 6px;
+    }
+
+    .choice:has(input:checked) {
+      border-color: rgba(98, 191, 167, .65);
+      background: #f3fffb;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    label, .field-title {
+      color: #69716f;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    input[type="date"], input[type="password"], input[type="text"], select, textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1px solid rgba(122, 151, 145, .18);
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      outline: none;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .primary {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #99ead5, #72d4bd);
+      color: #16443a;
+      font-weight: 950;
+      box-shadow: 0 12px 26px rgba(80, 185, 158, .24);
+    }
+
+    .ghost {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      color: #61706d;
+      font-weight: 900;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .weekday {
+      color: #a0a6aa;
+      font-size: 12px;
+      font-weight: 900;
+      padding-bottom: 3px;
+    }
+
+    .day {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 4px 2px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      color: #2c3233;
+      font-weight: 900;
+      background: rgba(255,255,255,.62);
+    }
+
+    .day.empty { opacity: .34; }
+    .day.today { box-shadow: inset 0 0 0 2px rgba(98,191,167,.55); }
+    .day.good { background: #dcf6e9; }
+    .day.mid { background: #fff0c9; }
+    .day.watch { background: #ffe0e5; }
+
+    .day-art {
+      width: 27px;
+      height: 22px;
+      border-radius: 45% 55% 44% 45%;
+      background: #dfe5ea;
+      position: relative;
+    }
+
+    .day-art.good { background: #80d795; }
+    .day-art.mid { background: #78c8ff; }
+    .day-art.watch { background: #a989e9; }
+    .day-art.friend { box-shadow: 0 0 0 3px rgba(255, 151, 182, .5); }
+
+    .month-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 950;
+    }
+
+    .month-head button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      font-size: 23px;
+      font-weight: 950;
+    }
+
+    .login-modal, .reward-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(41, 55, 52, .24);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+
+    .login-modal.active, .reward-modal.active {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(360px, 100%);
+      border-radius: 28px;
+      padding: 22px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 28px 70px rgba(56, 77, 73, .26);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+    }
+
+    .login-users {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .login-user {
+      min-height: 44px;
+      border-radius: 16px;
+      background: #f3f9f7;
+      font-weight: 950;
+    }
+
+    .login-user.active {
+      background: #d9f7ed;
+      color: #2d8f78;
+    }
+
+    .close-x {
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f2f7f5;
+      font-weight: 950;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 12px 26px rgba(85, 113, 108, .09);
+    }
+
+    .mini-item b {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .mini-item span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .reward-big {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: #dff8ef;
+      font-size: 54px;
+      box-shadow: 0 0 0 15px rgba(140, 224, 200, .15);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 700px) {
+      .phone {
+        border-left: 1px solid rgba(255,255,255,.6);
+        border-right: 1px solid rgba(255,255,255,.6);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <div class="cover-card">
+      <div class="record-orb" id="coverArt">
+        <div class="orb-inner">
+          <div class="poo"><span class="eye"></span><span class="smile"></span></div>
+          点击进入
+        </div>
+      </div>
+      <h1>怡祺<br>拉了吗</h1>
+      <div class="cover-date" id="coverDate"></div>
+      <div class="cute-row" aria-hidden="true">
+        <i class="blob green"></i>
+        <i class="blob blue"></i>
+        <i class="blob pink"></i>
+        <i class="blob lav"></i>
+      </div>
+      <div class="cover-hint">点任意地方进入今天的小记录</div>
+    </div>
+  </div>
+
+  <main class="phone">
+    <header class="top">
+      <div class="app-name">怡祺拉了吗</div>
+      <button class="avatar-button" id="loginButton" aria-label="登录">
+        <span class="avatar-face"></span>
+      </button>
+    </header>
+
+    <div class="screen">
+      <section class="section active" data-page="home">
+        <h1 class="hero-title">拉了么</h1>
+        <p class="hero-subtitle" id="dailyTitle">保持冷静，继续拉</p>
+        <p class="hero-date" id="todayLine">今天</p>
+        <button class="record-orb" id="quickRecord" type="button" aria-label="点击记录">
+          <span class="orb-inner">
+            <span class="poo"><span class="eye"></span><span class="smile"></span></span>
+            点击记录
+          </span>
+        </button>
+        <div class="cards">
+          <div class="card">
+            <h2>今天</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <div class="metric-icon">💩</div>
+                <b id="todayCount">0</b>
+                <span>已记录</span>
+              </div>
+              <div class="metric">
+                <div class="metric-icon" id="homeRewardIcon">🎁</div>
+                <b id="homeRewardName">待抽</b>
+                <span>奖励</span>
+              </div>
+              <div class="metric">
+                <div class="metric-icon">😌</div>
+                <b id="todayFeeling">待记</b>
+                <span>感觉</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>本周</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <div class="metric-icon">📊</div>
+                <b id="weekTotal">0</b>
+                <span>总共</span>
+              </div>
+              <div class="metric">
+                <div class="metric-icon">🌿</div>
+                <b id="weekAverage">安静</b>
+                <span>本周节奏</span>
+              </div>
+              <div class="metric">
+                <div class="metric-icon">🔥</div>
+                <b id="streak">0</b>
+                <span>连续打卡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-page="data">
+        <h1 class="page-title">数据</h1>
+        <p class="soft-note">只展示自己的细节；对方只显示是否打卡。</p>
+        <div class="card">
+          <div class="month-head">
+            <button id="prevMonth" type="button">‹</button>
+            <span id="monthTitle"></span>
+            <button id="nextMonth" type="button">›</button>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>对方状态</h2>
+          <div class="mini-list">
+            <div class="mini-item">
+              <div><b id="friendToday">对方今天未打卡</b><span>细节不会展示</span></div>
+              <strong id="syncState">等待</strong>
+            </div>
+            <div class="mini-item">
+              <div><b id="friendMonth">0 天</b><span>本月对方打卡</span></div>
+              <strong>🌸</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-page="record">
+        <h1 class="page-title">记录</h1>
+        <p class="soft-note" id="recordUserTip">请先从右上角头像登录。</p>
+        <form id="recordForm" class="card">
+          <div class="field">
+            <label for="dateInput">日期</label>
+            <input id="dateInput" type="date" required>
+          </div>
+          <div class="field">
+            <span class="field-title">形状</span>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="shape" value="羊咩咩颗粒"><span class="shape">⚫⚫</span><span>羊咩咩颗粒</span></label>
+              <label class="choice"><input type="radio" name="shape" value="菠萝包" checked><span class="shape">💩</span><span>菠萝包</span></label>
+              <label class="choice"><input type="radio" name="shape" value="裂纹山脉"><span class="shape">🥖</span><span>裂纹山脉</span></label>
+              <label class="choice"><input type="radio" name="shape" value="香蕉君"><span class="shape">🍌</span><span>香蕉君</span></label>
+              <label class="choice"><input type="radio" name="shape" value="棉花糖云朵"><span class="shape">☁️</span><span>棉花糖云朵</span></label>
+              <label class="choice"><input type="radio" name="shape" value="小土豆团"><span class="shape">🥔</span><span>小土豆团</span></label>
+              <label class="choice"><input type="radio" name="shape" value="宇宙奶昔"><span class="shape">🪐</span><span>宇宙奶昔</span></label>
+              <label class="choice"><input type="radio" name="shape" value="顺滑小蛇"><span class="shape">〰️</span><span>顺滑小蛇</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-title">感觉</span>
+            <select id="feeling">
+              <option value="顺手">顺手</option>
+              <option value="轻松">轻松</option>
+              <option value="普通">普通</option>
+              <option value="费劲">费劲</option>
+              <option value="肚肚不爽">肚肚不爽</option>
+              <option value="需要关注">需要关注</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-title">量感</span>
+            <select id="amount">
+              <option value="一点点">一点点</option>
+              <option value="正常" selected>正常</option>
+              <option value="很有分量">很有分量</option>
+              <option value="惊喜大丰收">惊喜大丰收</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-title">颜色印象</span>
+            <select id="colorMood">
+              <option value="黄金麦浪黄">黄金麦浪黄</option>
+              <option value="奶茶浅棕" selected>奶茶浅棕</option>
+              <option value="浓郁咖啡棕">浓郁咖啡棕</option>
+              <option value="抹茶清新绿">抹茶清新绿</option>
+              <option value="夜空深邃黑">夜空深邃黑</option>
+              <option value="雪域圣洁白">雪域圣洁白</option>
+              <option value="彩虹七色">彩虹七色</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="privateNote">悄悄描述</label>
+            <textarea id="privateNote" placeholder="只有自己能看到，比如饮食、肚子感觉、今天的小发现。"></textarea>
+          </div>
+          <button class="primary" type="submit">保存并抽取今日奖励</button>
+          <button class="ghost" id="clearDay" type="button" style="margin-top:10px">清空当天</button>
+        </form>
+      </section>
+
+      <section class="section" data-page="analysis">
+        <h1 class="page-title">分析</h1>
+        <p class="soft-note">让小管家把身体信号讲得轻一点。</p>
+        <div class="card">
+          <h2>今日解读</h2>
+          <div class="mini-list">
+            <div class="mini-item">
+              <div><b id="analysisMood">还没有今日记录</b><span id="analysisText">保存后会生成一条温柔分析。</span></div>
+              <strong>💡</strong>
+            </div>
+            <div class="mini-item">
+              <div><b id="dailyRewardTitle">今日奖励</b><span id="dailyRewardText">每天随机生成，不同日期会不一样。</span></div>
+              <strong>🎁</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>双人互动</h2>
+          <div class="mini-list">
+            <button class="mini-item" id="encourageBtn" type="button">
+              <div><b>鼓励对方</b><span>发一句温柔话，不展示细节。</span></div>
+              <strong>💌</strong>
+            </button>
+            <button class="mini-item" id="remindBtn" type="button">
+              <div><b>同步提醒</b><span>提醒对方今天也照顾身体。</span></div>
+              <strong>🔔</strong>
+            </button>
+            <div class="mini-item">
+              <div><b id="interactionText">还没有互动</b><span>互动会存在本机演示数据里。</span></div>
+              <strong>🌿</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-page="ask">
+        <h1 class="page-title">问问</h1>
+        <p class="soft-note">本管家水平有限，只能问关于大便的问题，谢谢！</p>
+        <div class="card">
+          <h2>问小管家</h2>
+          <div class="field">
+            <label for="askInput">你想问什么</label>
+            <textarea id="askInput" placeholder="比如：今天这个情况正常吗？明天要注意什么？为什么有点费劲？"></textarea>
+          </div>
+          <button class="primary" id="askBtn" type="button">生成解读</button>
+          <div class="mini-list" style="margin-top:14px">
+            <div class="mini-item">
+              <div><b id="askAnswerTitle">等待提问</b><span id="askAnswerText">输入问题后，小管家会结合今天的记录回答。</span></div>
+              <strong>🫧</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>快捷问题</h2>
+          <div class="mini-list">
+            <button class="mini-item ask-preset" type="button" data-question="今天状态怎么样？">
+              <div><b>今天状态怎么样？</b><span>根据形状、感觉、量感简单判断。</span></div>
+              <strong>🔍</strong>
+            </button>
+            <button class="mini-item ask-preset" type="button" data-question="明天要注意什么？">
+              <div><b>明天要注意什么？</b><span>生成一条温柔提醒。</span></div>
+              <strong>🌱</strong>
+            </button>
+            <button class="mini-item ask-preset" type="button" data-question="要不要提醒对方？">
+              <div><b>要不要提醒对方？</b><span>结合对方今日打卡状态。</span></div>
+              <strong>💌</strong>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="功能板块">
+    <button class="tab active" data-tab="home" type="button"><i>⌂</i><span>首页</span></button>
+    <button class="tab" data-tab="data" type="button"><i>▮▮▮</i><span>数据</span></button>
+    <button class="tab" data-tab="record" type="button"><i>▦</i><span>记录</span></button>
+    <button class="tab" data-tab="analysis" type="button"><i>♢</i><span>分析</span></button>
+    <button class="tab" data-tab="ask" type="button"><i>?</i><span>问问</span></button>
+  </nav>
+
+  <div class="login-modal" id="loginModal">
+    <div class="modal-card">
+      <button class="close-x" id="closeLogin" type="button">×</button>
+      <h2>登录</h2>
+      <div class="login-users">
+        <button class="login-user active" data-login-user="me" type="button">徐嘉怡</button>
+        <button class="login-user" data-login-user="friend" type="button">李佳祺</button>
+      </div>
+      <div class="field">
+        <label for="passwordInput">密码</label>
+        <input id="passwordInput" type="password" placeholder="请输入密码">
+      </div>
+      <button class="primary" id="doLogin" type="button">进入</button>
+    </div>
+  </div>
+
+  <div class="reward-modal" id="rewardModal">
+    <div class="modal-card" style="text-align:center">
+      <div class="reward-big" id="rewardIcon">🎁</div>
+      <h2 id="rewardTitle">奖励来了</h2>
+      <p class="soft-note" id="rewardCopy">今天也有好好照顾身体。</p>
+      <button class="primary" id="closeReward" type="button">收下</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultNames = { me: "徐嘉怡", friend: "李佳祺" };
+    const passwords = { me: "5201", friend: "5202" };
+    const rewardPool = [
+      ["🍓", "草莓奶昔徽章", "今天的记录软乎乎地收好啦。"],
+      ["🌙", "月亮拍拍券", "身体有节奏，慢慢来就很好。"],
+      ["🍮", "布丁小章", "顺利也值得被认真庆祝。"],
+      ["🌷", "花花鼓励卡", "你的小报告让身体信号更清楚了。"],
+      ["☁️", "云朵休息卡", "今天也请温柔照顾肚肚。"],
+      ["⭐", "星星观察员", "观察自己，是很棒的小习惯。"],
+      ["🍵", "热茶提醒", "记得喝水，给肚子一点耐心。"],
+      ["🍯", "蜂蜜小勺", "给今天一点甜甜的缓冲。"],
+      ["🧸", "软熊抱抱", "无论顺不顺，都值得被温柔对待。"],
+      ["🫧", "泡泡休息票", "把身体信号轻轻放进泡泡里。"]
+    ];
+    const encouragementPool = [
+      "不急不急，身体有自己的节奏。",
+      "今天也请给肚肚一点耐心。",
+      "顺利很好，不顺也只是身体在说话。",
+      "喝点水、走一走，小管家陪你等信号。",
+      "记录不是考试，是温柔观察。",
+      "已经很棒了，身体小队继续营业。"
+    ];
+    const remindPool = [
+      "今天也记得照顾肚肚。",
+      "小管家提醒：有空补一下今日状态。",
+      "喝水提示已发射，肚肚雷达启动。",
+      "不催结果，只提醒你对自己好一点。",
+      "如果还没记录，可以留一个小小身体便签。"
+    ];
+    const dailyTitles = [
+      "保持冷静，继续拉",
+      "今天也要顺顺的",
+      "小肚肚请发来信号",
+      "记录一个甜蜜瞬间",
+      "拉得好也要夸夸"
+    ];
+    const state = { page: "home", loginChoice: "me", currentUser: null, shownMonth: new Date() };
+    const els = {
+      cover: document.querySelector("#cover"),
+      coverDate: document.querySelector("#coverDate"),
+      dailyTitle: document.querySelector("#dailyTitle"),
+      todayLine: document.querySelector("#todayLine"),
+      loginButton: document.querySelector("#loginButton"),
+      loginModal: document.querySelector("#loginModal"),
+      closeLogin: document.querySelector("#closeLogin"),
+      passwordInput: document.querySelector("#passwordInput"),
+      doLogin: document.querySelector("#doLogin"),
+      dateInput: document.querySelector("#dateInput"),
+      recordForm: document.querySelector("#recordForm"),
+      recordUserTip: document.querySelector("#recordUserTip"),
+      feeling: document.querySelector("#feeling"),
+      amount: document.querySelector("#amount"),
+      colorMood: document.querySelector("#colorMood"),
+      privateNote: document.querySelector("#privateNote"),
+      clearDay: document.querySelector("#clearDay"),
+      todayCount: document.querySelector("#todayCount"),
+      homeRewardIcon: document.querySelector("#homeRewardIcon"),
+      homeRewardName: document.querySelector("#homeRewardName"),
+      todayFeeling: document.querySelector("#todayFeeling"),
+      weekTotal: document.querySelector("#weekTotal"),
+      weekAverage: document.querySelector("#weekAverage"),
+      streak: document.querySelector("#streak"),
+      calendar: document.querySelector("#calendar"),
+      monthTitle: document.querySelector("#monthTitle"),
+      prevMonth: document.querySelector("#prevMonth"),
+      nextMonth: document.querySelector("#nextMonth"),
+      friendToday: document.querySelector("#friendToday"),
+      friendMonth: document.querySelector("#friendMonth"),
+      syncState: document.querySelector("#syncState"),
+      analysisMood: document.querySelector("#analysisMood"),
+      analysisText: document.querySelector("#analysisText"),
+      dailyRewardText: document.querySelector("#dailyRewardText"),
+      dailyRewardTitle: document.querySelector("#dailyRewardTitle"),
+      encourageBtn: document.querySelector("#encourageBtn"),
+      remindBtn: document.querySelector("#remindBtn"),
+      interactionText: document.querySelector("#interactionText"),
+      askInput: document.querySelector("#askInput"),
+      askBtn: document.querySelector("#askBtn"),
+      askAnswerTitle: document.querySelector("#askAnswerTitle"),
+      askAnswerText: document.querySelector("#askAnswerText"),
+      rewardModal: document.querySelector("#rewardModal"),
+      rewardIcon: document.querySelector("#rewardIcon"),
+      rewardTitle: document.querySelector("#rewardTitle"),
+      rewardCopy: document.querySelector("#rewardCopy"),
+      closeReward: document.querySelector("#closeReward"),
+      quickRecord: document.querySelector("#quickRecord")
+    };
+
+    function todayKey() {
+      return dateKey(new Date());
+    }
+
+    function dateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function readStore() {
+      const raw = localStorage.getItem("yiqi-v2");
+      if (!raw) return { me: {}, friend: {}, names: defaultNames, interactions: [] };
+      try {
+        const data = JSON.parse(raw);
+        return {
+          me: data.me || {},
+          friend: data.friend || {},
+          names: { ...defaultNames, ...(data.names || {}) },
+          interactions: data.interactions || []
+        };
+      } catch {
+        return { me: {}, friend: {}, names: defaultNames, interactions: [] };
+      }
+    }
+
+    function writeStore(data) {
+      localStorage.setItem("yiqi-v2", JSON.stringify(data));
+    }
+
+    function names() {
+      return readStore().names;
+    }
+
+    function userName(key = state.currentUser) {
+      return key ? names()[key] : "未登录";
+    }
+
+    function friendKey() {
+      return state.currentUser === "friend" ? "me" : "friend";
+    }
+
+    function checkedValue(name) {
+      return new FormData(els.recordForm).get(name);
+    }
+
+    function seedIndex(seed, max) {
+      let total = 0;
+      for (let i = 0; i < seed.length; i += 1) total = (total * 31 + seed.charCodeAt(i)) % 9973;
+      return total % max;
+    }
+
+    function dailyReward(user = state.currentUser || "me", date = todayKey()) {
+      return rewardPool[seedIndex(`${user}-${date}`, rewardPool.length)];
+    }
+
+    function applyDailyTheme() {
+      const themes = ["theme-peach", "theme-mint", "theme-lav", "theme-blue", "theme-pink"];
+      document.body.classList.remove(...themes);
+      document.body.classList.add(themes[seedIndex(todayKey(), themes.length)]);
+    }
+
+    function quality(record) {
+      if (!record) return "";
+      if (record.feeling === "需要关注" || record.feeling === "费劲") return "watch";
+      if (record.feeling === "顺手") return "good";
+      return "mid";
+    }
+
+    function switchPage(page) {
+      state.page = page;
+      document.querySelectorAll(".section").forEach((section) => {
+        section.classList.toggle("active", section.dataset.page === page);
+      });
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.tab === page);
+      });
+      if (page === "record" && !state.currentUser) openLogin();
+      render();
+    }
+
+    function openLogin() {
+      els.loginModal.classList.add("active");
+      els.passwordInput.value = "";
+      els.passwordInput.focus();
+    }
+
+    function closeLogin() {
+      els.loginModal.classList.remove("active");
+    }
+
+    function loadRecordForm() {
+      if (!state.currentUser) return;
+      const record = readStore()[state.currentUser][els.dateInput.value];
+      document.querySelectorAll("input[name='shape']").forEach((input) => {
+        input.checked = input.value === (record?.shape || "菠萝包");
+      });
+      els.feeling.value = record?.feeling || "顺手";
+      els.amount.value = record?.amount || "正常";
+      els.colorMood.value = record?.colorMood || "奶茶浅棕";
+      els.privateNote.value = record?.note || "";
+    }
+
+    function weekRecords(records) {
+      const now = new Date();
+      const day = now.getDay();
+      const start = new Date(now);
+      start.setDate(now.getDate() - day);
+      return Object.entries(records).filter(([key]) => {
+        const date = new Date(`${key}T00:00:00`);
+        return date >= start && date <= now;
+      });
+    }
+
+    function streak(records) {
+      let count = 0;
+      const cursor = new Date();
+      while (records[dateKey(cursor)]) {
+        count += 1;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return count;
+    }
+
+    function renderHome() {
+      const data = readStore();
+      const user = state.currentUser || "me";
+      const record = data[user][todayKey()];
+      const week = weekRecords(data[user]);
+      const reward = dailyReward(user);
+      els.todayCount.textContent = record ? "1" : "0";
+      els.homeRewardIcon.textContent = reward[0];
+      els.homeRewardName.textContent = record ? "已领" : "待抽";
+      els.todayFeeling.textContent = record ? record.feeling : "待记";
+      els.weekTotal.textContent = week.length;
+      els.weekAverage.textContent = week.length >= 5 ? "很稳" : week.length >= 3 ? "正常" : week.length >= 1 ? "偏少" : "安静";
+      els.streak.textContent = streak(data[user]);
+      els.dailyTitle.textContent = dailyTitles[seedIndex(todayKey(), dailyTitles.length)];
+      els.todayLine.textContent = new Date().toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "long" });
+    }
+
+    function renderCalendar() {
+      const data = readStore();
+      const user = state.currentUser || "me";
+      const other = state.currentUser ? friendKey() : "friend";
+      const records = data[user];
+      const friendRecords = data[other];
+      const y = state.shownMonth.getFullYear();
+      const m = state.shownMonth.getMonth();
+      const first = new Date(y, m, 1);
+      const days = new Date(y, m + 1, 0).getDate();
+      const prefix = `${y}-${String(m + 1).padStart(2, "0")}`;
+      els.monthTitle.textContent = `${y}.${String(m + 1).padStart(2, "0")}`;
+      els.calendar.innerHTML = "";
+      ["一", "二", "三", "四", "五", "六", "日"].forEach((w) => {
+        const el = document.createElement("div");
+        el.className = "weekday";
+        el.textContent = w;
+        els.calendar.appendChild(el);
+      });
+      const offset = first.getDay() === 0 ? 6 : first.getDay() - 1;
+      for (let i = 0; i < offset; i += 1) {
+        const empty = document.createElement("div");
+        empty.className = "day empty";
+        els.calendar.appendChild(empty);
+      }
+      for (let day = 1; day <= days; day += 1) {
+        const key = `${prefix}-${String(day).padStart(2, "0")}`;
+        const record = records[key];
+        const friendRecord = friendRecords[key];
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `day ${quality(record)} ${key === todayKey() ? "today" : ""}`;
+        cell.innerHTML = `<span>${day}</span>${record ? `<i class="day-art ${quality(record)} ${friendRecord ? "friend" : ""}"></i>` : ""}`;
+        cell.addEventListener("click", () => {
+          els.dateInput.value = key;
+          switchPage("record");
+          loadRecordForm();
+        });
+        els.calendar.appendChild(cell);
+      }
+      const monthFriend = Object.keys(friendRecords).filter((key) => key.startsWith(prefix)).length;
+      els.friendToday.textContent = friendRecords[todayKey()] ? `${userName(other)}今天已打卡` : `${userName(other)}今天未打卡`;
+      els.friendMonth.textContent = `${monthFriend} 天`;
+      els.syncState.textContent = records[todayKey()] && friendRecords[todayKey()] ? "同频" : "等待";
+    }
+
+    function renderAnalysis() {
+      const data = readStore();
+      const user = state.currentUser || "me";
+      const record = data[user][todayKey()];
+      const reward = dailyReward(user);
+      const encourage = encouragementPool[seedIndex(`${todayKey()}-${user}-encourage`, encouragementPool.length)];
+      els.dailyRewardTitle.textContent = reward[1];
+      els.dailyRewardText.textContent = `${encourage} ${reward[2]}`;
+      if (record) {
+        els.analysisMood.textContent = `${record.shape}，${record.colorMood || "奶茶浅棕"}，感觉${record.feeling}`;
+        els.analysisText.textContent = buildAnalysis(record);
+      } else {
+        els.analysisMood.textContent = "还没有今日记录";
+        els.analysisText.textContent = "保存后会生成一条温柔分析。";
+      }
+      const latest = [...data.interactions].reverse()[0];
+      els.interactionText.textContent = latest ? latest.text : "还没有互动";
+    }
+
+    function buildAnalysis(record) {
+      const parts = [];
+      if (record.feeling === "费劲" || record.feeling === "需要关注" || record.feeling === "肚肚不爽") {
+        parts.push("小管家建议：多喝水、走一走，明天继续温柔观察。");
+      } else if (record.feeling === "顺手" || record.feeling === "轻松") {
+        parts.push("今天整体偏顺，身体信号比较友好，可以收下一枚轻松徽章。");
+      } else {
+        parts.push("今天是普通小信号，先记录下来，连续看几天会更清楚。");
+      }
+      if (record.shape.includes("颗粒") || record.shape.includes("裂纹")) {
+        parts.push("形状提示可能有点干，明天可以给水和蔬果多一点位置。");
+      }
+      if (record.shape.includes("云朵") || record.shape.includes("奶昔")) {
+        parts.push("形态偏软，先留意饮食和肚肚反应，不用立刻紧张。");
+      }
+      if (record.amount === "惊喜大丰收" || record.amount === "很有分量") {
+        parts.push("量感比较明显，今天的肚肚工作量不小。");
+      }
+      if ((record.colorMood || "").includes("黑") || (record.colorMood || "").includes("白") || (record.colorMood || "").includes("彩虹")) {
+        parts.push("颜色印象比较特别，如果连续出现或不舒服，建议认真留意。");
+      }
+      return parts.join(" ");
+    }
+
+    function answerQuestion(question) {
+      const data = readStore();
+      const user = state.currentUser || "me";
+      const record = data[user][todayKey()];
+      const other = data[friendKey()];
+      const dailyLine = encouragementPool[seedIndex(`${todayKey()}-${question}`, encouragementPool.length)];
+      if (!record) {
+        return {
+          title: "小管家还缺今日记录",
+          text: `先去“记录”里补一条，回答会更贴近你。${dailyLine}`
+        };
+      }
+      if (question.includes("提醒") || question.includes("对方")) {
+        return {
+          title: other[todayKey()] ? "对方今天已打卡" : "可以温柔提醒一下",
+          text: other[todayKey()] ? "对方已经留下今日状态啦，细节仍然保密。" : "可以发一句轻轻的提醒，不催结果，只提醒照顾身体。"
+        };
+      }
+      if (question.includes("正常") || question.includes("怎么样") || question.includes("状态")) {
+        return {
+          title: `${record.feeling}的小报告`,
+          text: buildAnalysis(record)
+        };
+      }
+      if (question.includes("明天") || question.includes("注意")) {
+        return {
+          title: "明天的小提醒",
+          text: `${dailyLine} 如果今天偏费劲，就多喝水、早点睡、走一走；如果今天顺手，就继续保持节奏。`
+        };
+      }
+      return {
+        title: "小管家的随机解读",
+        text: `${buildAnalysis(record)} ${dailyLine}`
+      };
+    }
+
+    function renderLoginNames() {
+      const n = names();
+      document.querySelectorAll("[data-login-user='me']").forEach((el) => { el.textContent = n.me; });
+      document.querySelectorAll("[data-login-user='friend']").forEach((el) => { el.textContent = n.friend; });
+    }
+
+    function render() {
+      renderHome();
+      renderCalendar();
+      renderAnalysis();
+      renderLoginNames();
+      els.recordUserTip.textContent = state.currentUser ? `当前登录：${userName()}，细节只存在自己的抽屉里。` : "请先从右上角头像登录。";
+      if (state.currentUser) loadRecordForm();
+    }
+
+    function showReward(randomNow = false) {
+      const reward = randomNow
+        ? rewardPool[Math.floor(Math.random() * rewardPool.length)]
+        : dailyReward();
+      els.rewardIcon.textContent = reward[0];
+      els.rewardTitle.textContent = reward[1];
+      els.rewardCopy.textContent = reward[2];
+      els.rewardModal.classList.add("active");
+    }
+
+    els.coverDate.textContent = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
+    els.cover.addEventListener("click", () => els.cover.classList.add("hidden"));
+    document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => switchPage(tab.dataset.tab)));
+    els.quickRecord.addEventListener("click", () => switchPage("record"));
+    els.loginButton.addEventListener("click", openLogin);
+    els.closeLogin.addEventListener("click", closeLogin);
+    document.querySelectorAll(".login-user").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.loginChoice = button.dataset.loginUser;
+        document.querySelectorAll(".login-user").forEach((el) => el.classList.toggle("active", el === button));
+      });
+    });
+    els.doLogin.addEventListener("click", () => {
+      if (els.passwordInput.value !== passwords[state.loginChoice]) {
+        els.passwordInput.value = "";
+        els.passwordInput.placeholder = "密码不对，再试一次";
+        return;
+      }
+      state.currentUser = state.loginChoice;
+      closeLogin();
+      render();
+    });
+    els.recordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!state.currentUser) {
+        openLogin();
+        return;
+      }
+      const data = readStore();
+      data[state.currentUser][els.dateInput.value] = {
+        shape: checkedValue("shape"),
+        feeling: els.feeling.value,
+        amount: els.amount.value,
+        colorMood: els.colorMood.value,
+        note: els.privateNote.value.trim(),
+        savedDate: els.dateInput.value
+      };
+      writeStore(data);
+      render();
+      showReward(true);
+    });
+    els.clearDay.addEventListener("click", () => {
+      if (!state.currentUser) return openLogin();
+      const data = readStore();
+      delete data[state.currentUser][els.dateInput.value];
+      writeStore(data);
+      loadRecordForm();
+      render();
+    });
+    els.dateInput.addEventListener("change", loadRecordForm);
+    els.prevMonth.addEventListener("click", () => {
+      state.shownMonth.setMonth(state.shownMonth.getMonth() - 1);
+      renderCalendar();
+    });
+    els.nextMonth.addEventListener("click", () => {
+      state.shownMonth.setMonth(state.shownMonth.getMonth() + 1);
+      renderCalendar();
+    });
+    els.encourageBtn.addEventListener("click", () => {
+      if (!state.currentUser) return openLogin();
+      const data = readStore();
+      const text = encouragementPool[Math.floor(Math.random() * encouragementPool.length)];
+      data.interactions.push({ text: `${userName()}发来鼓励：${text}`, time: new Date().toISOString() });
+      writeStore(data);
+      renderAnalysis();
+      showReward(true);
+    });
+    els.remindBtn.addEventListener("click", () => {
+      if (!state.currentUser) return openLogin();
+      const data = readStore();
+      const text = remindPool[Math.floor(Math.random() * remindPool.length)];
+      data.interactions.push({ text: `${userName()}轻轻提醒：${text}`, time: new Date().toISOString() });
+      writeStore(data);
+      renderAnalysis();
+    });
+    els.askBtn.addEventListener("click", () => {
+      const question = els.askInput.value.trim() || "今天状态怎么样？";
+      const answer = answerQuestion(question);
+      els.askAnswerTitle.textContent = answer.title;
+      els.askAnswerText.textContent = answer.text;
+    });
+    document.querySelectorAll(".ask-preset").forEach((button) => {
+      button.addEventListener("click", () => {
+        els.askInput.value = button.dataset.question;
+        const answer = answerQuestion(button.dataset.question);
+        els.askAnswerTitle.textContent = answer.title;
+        els.askAnswerText.textContent = answer.text;
+      });
+    });
+    els.closeReward.addEventListener("click", () => els.rewardModal.classList.remove("active"));
+
+    if (!localStorage.getItem("yiqi-v2")) writeStore({ me: {}, friend: {}, names: defaultNames, interactions: [] });
+    applyDailyTheme();
+    els.dateInput.value = todayKey();
+    render();
+  </script>
+</body>
+</html>
